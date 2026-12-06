@@ -1,0 +1,13 @@
+# personal note titles and paths: keep out of git
+logs/
+*.csv
+
+# archives and working copies
+*.zip
+clocs-work/
+clocs-work-parked/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.vscode/
