@@ -6,7 +6,7 @@
 # Remote URLs (http/https/data) are left alone. Anything with no matching file is listed.
 # Never run this on the live vault.
 #
-# UNTESTED beyond the small trial copy. Run it, read the summary, spot-check a few notes.
+# Ran on the full work copy 2026-12-05 (see state.txt). Re-run after 03a/03b to refresh missing-images.txt.
 
 $root  = "C:\Users\dasco\Documents\clocs-work"
 $logs  = "C:\Users\dasco\Documents\heptabase-migration\logs"

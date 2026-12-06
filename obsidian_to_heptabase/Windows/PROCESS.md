@@ -15,14 +15,14 @@ Status key: [verified] = observed in this migration. [docs] = from Heptabase or 
 
 1. Audit the live vault read-only (file counts, extensions, plugins, top-level folders).
 2. Robocopy to clocs-work, excluding .opencode, .trash, .git, .claude, .agents, .copilot, .obsidian. [verified]
-3. 02-park-hepta-stubs.ps1, then 02b-restore-substantive-hepta.ps1: handle the old Heptabase export folder (hepta-20240513) that lives inside the vault. Title-only stubs get parked, substantive notes stay. [verified]
+3. 02-park-hepta-stubs.ps1, then 02b-restore-substantive-hepta.ps1: handle the old Heptabase export folder (hepta-20240513) that lives inside the vault. Title-only stubs get parked, substantive notes stay. On 2026-12-05: 02 parked 111 and listed 16 for review; 02b restored 47 (>= 200 B), parked 7 stubs (< 100 B), renamed 5 exact-name collisions. [verified] These two passes are one size rule with a review pause. Leave them split on the current work copy (02b expects 02's parked files). Collapse them only on a fresh robocopy.
 4. 03-convert-image-links.ps1: Heptabase does not convert Obsidian image embeds written as ![[name.png]]. They must become ![](relative/path%20encoded.png). Obsidian finds attachments by name anywhere; Heptabase resolves relative to the note. [verified]
-5. 03a / 03b (dry run first, then -Apply): recover images missing from the vault using a Heptabase backup export. Journal images match by POSITION, not by name, because Heptabase renumbers "image N.png" per export (offset +1 in our case). Card images match by assets folder + filename. [verified]
+5. 03a / 03b (dry run first, then -Apply): recover images missing from the vault using a Heptabase backup export. Journal images match by POSITION, not by name, because Heptabase renumbers "image N.png" per export (offset +1 in our case). Card images match by assets folder + filename. Either order is fine (the 2026-12-05 run did 03b, then 03a). Re-run 03 afterwards. The last 03 left 20 lines in missing-images.txt. [verified]
 6. Move noise folders (copilot plugin docs) into clocs-work-parked. [verified]
-6b. 05-normalize-pocket-names.ps1 (dry run, then -Apply): unique Pocket filenames plus link rewrite. Written 2026-12-05, NOT yet run. Because it runs on the work copy every cutover, files Pocket adds later get fixed automatically on the next full re-import. Only new files imported on their own after cutover still need another answer (see the open Pocket question).
-7. 04-zip-for-heptabase.ps1: 7-Zip, zip format, UTF-8 filenames (-mcu=on on the command line, cu=on in the GUI Parameters box). [docs] The result imported with dashes and curly quotes intact in titles; confirm again after any change to the zip step.
+6b. 05-normalize-pocket-names.ps1 (dry run, then -Apply): unique Pocket filenames plus link rewrite. Applied on clocs-work 2026-12-05 at 22:02 (639 files). state.txt does not record it. It ran after 04, so clocs-work.zip still has summary.md names; delete that zip and run 04 again before the next import. Import of the new titles is untested. Because it runs on the work copy every cutover, files Pocket adds later get fixed on the next full re-import. Only new files imported on their own after cutover still need another answer (see the open Pocket question).
+7. 04-zip-for-heptabase.ps1: 7-Zip, zip format, UTF-8 filenames (-mcu=on on the command line, cu=on in the GUI Parameters box). -mcu=on was accepted and wrote clocs-work.zip (549 MB, 18:17 on 2026-12-05). [verified] Import of that 7-Zip archive has not been done. [unverified] The import that kept dashes and curly quotes in titles used WinRAR. [verified] Confirm again after the re-zip that includes the Pocket renames.
 8. wipe-heptabase.ps1 (not ours, written with Gemini; reviewed, unmodified), type WIPE, then Empty Trash in the app. [verified]
-9. Import > Obsidian in the desktop app. PC awake, app open. The first full import of ~11k files took roughly an hour, mostly downloading remote images. Result: "9818 cards and 3190 journals imported". [verified]
+9. Import > Obsidian in the desktop app. PC awake, app open. The first full import took roughly an hour, mostly downloading remote images. Result: "9818 cards and 3190 journals imported". [verified] The work copy on 2026-12-06 is about 14,000 files. Heptabase's maximum import size was not hit, so the ceiling is still unknown.
 10. Verify (checklist below).
 
 ## Verification checklist after import
@@ -62,3 +62,4 @@ Pocket output currently lands as files in the vault via an Obsidian-side integra
 ## Decision log
 
 - 2026-12-05: First full import completed. Obsidian vault untouched and remains the fallback. Full-switch decision depends on the Pocket and Readwise answers above.
+- 2026-12-06: Checked the work copy against the runbook. 05 had been applied after 04, so the existing zip is stale. 02 and 02b stay as two scripts until the next fresh robocopy. 03a and 03b stay separate; their order does not matter.

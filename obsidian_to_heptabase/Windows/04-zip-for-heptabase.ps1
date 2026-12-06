@@ -2,8 +2,9 @@
 # Zips the working copy with 7-Zip using the settings Heptabase's docs ask for
 # (zip format, UTF-8 filenames). The zip root folder is the working copy's folder name.
 #
-# UNTESTED: the command-line switch for the docs' "cu=on" parameter is -mcu=on.
-# If 7-Zip rejects it, use the 7-Zip GUI instead: Add to archive, format zip, Parameters: cu=on.
+# -mcu=on was accepted on 2026-12-05 and wrote clocs-work.zip. That zip has not been imported.
+# The import that kept dashes and curly quotes used WinRAR.
+# If 7-Zip rejects -mcu=on, use the 7-Zip GUI: Add to archive, format zip, Parameters: cu=on.
 
 $work     = "C:\Users\dasco\Documents\clocs-work"
 $zip      = "C:\Users\dasco\Documents\clocs-work.zip"

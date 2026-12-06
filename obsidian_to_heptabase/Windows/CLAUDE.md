@@ -29,7 +29,7 @@ This repo holds the scripts and notes for migrating Colin's Obsidian vault to He
 
 - Whether Colin does a full switch or keeps Obsidian as the capture layer. It depends on the Pocket (HeyPocket) answer and Readwise linking.
 - Ongoing ingestion of new Pocket files after cutover.
-- `05-normalize-pocket-names.ps1` has been run with `-Apply` on `clocs-work`; the next import has not happened yet.
+- `05-normalize-pocket-names.ps1` was applied on `clocs-work` after `04`. `clocs-work.zip` still has the old Pocket filenames. Delete that zip and run 04 again before any import. Do not run 01 against this copy.
 
 ## When you finish a change
 
