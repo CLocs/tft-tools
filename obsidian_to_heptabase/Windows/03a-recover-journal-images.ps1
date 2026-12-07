@@ -19,7 +19,7 @@ param([switch]$Apply)
 
 $backupJ = "E:\My Drive\Resources\Heptabase\20261205\Heptabase-Data-Backup-2026-12-05T18-49-34-465Z\Journal"
 $workJ   = "C:\Users\dasco\Documents\clocs-work\Journal"
-$logs    = "C:\Users\dasco\Documents\heptabase-migration\logs"
+$logs    = Join-Path $PSScriptRoot "logs"
 $state   = "C:\Users\dasco\Documents\clocs-work-parked\state.txt"
 
 if (-not (Test-Path $backupJ)) { throw "Backup Journal folder not found: $backupJ" }

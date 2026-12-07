@@ -7,7 +7,7 @@
 
 $v     = "C:\Users\dasco\Documents\clocs"
 $hepta = "$v\hepta-20240513"
-$logs  = "C:\Users\dasco\Documents\heptabase-migration\logs"
+$logs  = Join-Path (Split-Path -Parent $PSScriptRoot) "logs"
 New-Item -ItemType Directory -Force $logs | Out-Null
 
 function Norm($s) { $s.ToLower() -replace '[^\p{L}\p{N}]','' }

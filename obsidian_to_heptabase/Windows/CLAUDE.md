@@ -4,7 +4,7 @@ This repo holds the scripts and notes for migrating Colin's Obsidian vault to He
 
 ## Hard rules
 
-- NEVER modify, move, or delete anything in the live vault: `C:\Users\dasco\Documents\clocs`. It is the fallback. Read-only audits only.
+- NEVER modify, move, or delete anything in the live vault: `C:\Users\dasco\Documents\clocs`. It is the fallback. Read-only audits only. The single exception is `06-clean-live-hepta.ps1`, which Colin may choose to run himself (dry run first, `-Apply` only on his instruction; it moves, never deletes, and can be undone with `-Restore`). Claude must not run it with `-Apply`.
 - All edits happen on the work copy: `C:\Users\dasco\Documents\clocs-work`. Parked files live in `C:\Users\dasco\Documents\clocs-work-parked`.
 - Never robocopy onto `clocs-work` again after scripts 02/02b/03/05 have run. It would undo them. To start over, delete both work folders and run 01 again.
 - Do not run `04-zip-for-heptabase.ps1` or `..\wipe-heptabase.ps1` unless Colin says so in this session. The wipe clears his Heptabase data. One zip, one import.

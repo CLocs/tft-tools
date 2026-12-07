@@ -21,7 +21,7 @@ param([switch]$Apply)
 $backup   = "E:\My Drive\Resources\Heptabase\20261205\Heptabase-Data-Backup-2026-12-05T18-49-34-465Z"
 $searchIn = @("Card Library", "Whiteboard", "Highlight")
 $work     = "C:\Users\dasco\Documents\clocs-work"
-$logs     = "C:\Users\dasco\Documents\heptabase-migration\logs"
+$logs     = Join-Path $PSScriptRoot "logs"
 $state    = "C:\Users\dasco\Documents\clocs-work-parked\state.txt"
 
 if ($work.TrimEnd('\') -ieq "C:\Users\dasco\Documents\clocs") { throw "Refusing to run on the live vault" }

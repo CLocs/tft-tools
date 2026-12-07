@@ -9,7 +9,7 @@
 # Ran on the full work copy 2026-12-05 (see state.txt). Re-run after 03a/03b to refresh missing-images.txt.
 
 $root  = "C:\Users\dasco\Documents\clocs-work"
-$logs  = "C:\Users\dasco\Documents\heptabase-migration\logs"
+$logs  = Join-Path $PSScriptRoot "logs"
 $state = "C:\Users\dasco\Documents\clocs-work-parked\state.txt"
 
 if ($root.TrimEnd('\') -ieq "C:\Users\dasco\Documents\clocs") { throw "Refusing to run on the live vault" }

@@ -34,6 +34,22 @@ Before zipping, move noise folders that 01 does not exclude into `clocs-work-par
 - The work copy is about 14,000 files. `clocs-work.zip` (549 MB, 18:17 on 2026-12-05) still has the old Pocket `summary.md` names. 05 ran at 22:02. Delete that zip and run 04 again before the next import.
 - Do not robocopy onto this copy.
 
+## Live-vault hepta cleanup (script 06, separate from the run order above)
+
+`06-clean-live-hepta.ps1` is the only script that can change the live vault. It is optional and independent of the
+Heptabase import, but doing it BEFORE the next refresh (step 1) makes steps 2 and 2b mostly unnecessary.
+
+1. Rehearse on a copy: `-Vault <copy> -QuarantineRoot <copy-quarantine>`. Dry run first (default), then `-Apply`, then `-Restore`.
+2. Dry run on the real vault. The report's `ScriptAction` column says what `-Apply` will do per note:
+   MOVE (true duplicates only, plus notes you approve), KEEP (title-only stubs, unique to hepta, or linked by path), REVIEW (Differs, HeptaRicher, Ambiguous).
+3. Merge the REVIEW notes by hand (e.g. Beyond Compare, via the report's `DiffCommand` column). Merge INTO the left file, the
+   counterpart that stays. Snapshot the live vault first: merging edits live files.
+4. List the merged hepta paths in a text file and pass it with `-Approved`. Close Obsidian, then `-Apply`. Moves go to the
+   quarantine folder with a manifest; `-Restore <manifest>` undoes them.
+5. Distribute the remaining unique hepta notes into your regular folders deliberately. Move each note together with its
+   `<name>-assets` folder, preferably inside Obsidian so it updates links. Fix or keep the notes linked by path.
+6. Only then start the migration pipeline again from step 1 (delete `clocs-work` and `clocs-work-parked` first).
+
 ## Rules
 
 - Never run robocopy on `clocs-work` again after step 2, 3, or 3c. It would copy the parked stubs back and

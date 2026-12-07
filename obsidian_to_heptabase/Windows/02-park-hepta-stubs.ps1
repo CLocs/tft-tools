@@ -8,7 +8,7 @@ $work     = "C:\Users\dasco\Documents\clocs-work"
 $hepta    = "$work\hepta-20240513"
 $parkRoot = "C:\Users\dasco\Documents\clocs-work-parked"
 $park     = Join-Path $parkRoot "hepta-stubs"
-$logs     = "C:\Users\dasco\Documents\heptabase-migration\logs"
+$logs     = Join-Path $PSScriptRoot "logs"
 $state    = Join-Path $parkRoot "state.txt"
 
 if ($work.TrimEnd('\') -ieq "C:\Users\dasco\Documents\clocs") { throw "Refusing to run on the live vault" }
