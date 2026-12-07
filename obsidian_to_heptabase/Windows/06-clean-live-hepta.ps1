@@ -181,6 +181,7 @@ foreach ($h in $heptaNotes) {
             $onlyC = @($cs | Where-Object { -not $hs.Contains($_) }).Count
         }
     }
+    if ($cat -eq 'ReferencedByPath' -and -not $cp) { $relation = 'Ambiguous (several same-named notes)' }
     if (-not $relation) { $relation = $cat }
 
     # what -Apply will do with this note
